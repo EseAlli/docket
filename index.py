@@ -22,7 +22,7 @@ tasks_len = len(tasks) or 0
 def add_task(task, _):
     newTask = [{
         "id": tasks_len + 1,
-        "title": task,
+        "description": task,
         "status": "not-started"
     }]
     all_tasks = [*tasks, *newTask]

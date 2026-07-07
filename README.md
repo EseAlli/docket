@@ -27,14 +27,14 @@ Tasks are stored in a `backlog.json` file in the current directory, using only P
 
    The first time you run a command, `backlog.json` will be created automatically in the current directory if it doesn't already exist.
 
-## Creating a `task-cli` alias
+## Creating a `docket` alias
 
-To run the tool as `task-cli` instead of `python3 index.py`, add an alias to your shell config.
+To run the tool as `docket` instead of `python3 index.py`, add an alias to your shell config.
 
 **zsh** (`~/.zshrc`) or **bash** (`~/.bashrc` / `~/.bash_profile`):
 
 ```bash
-alias task-cli="python3 /absolute/path/to/backlog-tracker/index.py"
+alias docket="python3 /absolute/path/to/backlog-tracker/index.py"
 ```
 
 Replace `/absolute/path/to/backlog-tracker` with the actual path to this project on your machine.
@@ -48,35 +48,35 @@ source ~/.zshrc   # or ~/.bashrc
 Now you can run commands from anywhere as:
 
 ```bash
-task-cli add "Buy groceries"
+docket add "Buy groceries"
 ```
 
-> Note: since `backlog.json` is created in the *current working directory*, running `task-cli` from different folders will create/read separate task files in each location.
+> Note: since `backlog.json` is created in the *current working directory*, running `docket` from different folders will create/read separate task files in each location.
 
 ## Usage
 
 ```bash
 # Add a new task
-task-cli add "Buy groceries"
+docket add "Buy groceries"
 # Output: Task added successfully (ID: 1)
 
 # Update a task's title
-task-cli update 1 "Buy groceries and cook dinner"
+docket update 1 "Buy groceries and cook dinner"
 
 # Delete a task
-task-cli delete 1
+docket delete 1
 
 # Mark a task as in progress or done
-task-cli mark-in-progress 1
-task-cli mark-done 1
+docket mark-in-progress 1
+docket mark-done 1
 
 # List all tasks
-task-cli list
+docket list
 
 # List tasks by status
-task-cli list done
-task-cli list todo
-task-cli list in-progress
+docket list done
+docket list todo
+docket list in-progress
 ```
 
 ## Task properties

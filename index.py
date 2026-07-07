@@ -4,8 +4,9 @@ import json
 
 print(sys.argv)
 
-command = sys.argv[1] if len(sys.argv) > 1 else None
-current_task = sys.argv[2] if len(sys.argv) > 2 else None
+first_argv = sys.argv[1] if len(sys.argv) > 1 else None
+second_argv = sys.argv[2] if len(sys.argv) > 2 else None
+third_argv = sys.argv[3] if len(sys.argv) > 3 else None
 
 tasks = []
 
@@ -31,26 +32,69 @@ def add_task(task):
         print(f"Task added successfully (ID: {newTask[0]['id']})")
     else:
         with open("backlog.json", "a") as f:
-            json.dump(newTask, f)
+            json.dump(newTask, f, indent=4)
 
 def remove_task(task_id):
     print("task_id", task_id)
     
+    #TODO:check if id exists first 
+    
     t = [task for task in tasks if task["id"] != int(task_id)]
     with open("backlog.json", "w") as f:
-        json.dump(t, f)
-        print(f"Task removed successfully (ID: {task_id})")
-    
-if command == "add":
-    print("Adding item...")
-    add_task(current_task)
-elif command == "remove":
-    print("Removing item...")
-    remove_task(current_task)
-elif command == "list":
-    print("Listing items...")   
-elif command == "update":
-    print("Updating item...")
-else:
-    print("Unknown command. Please use 'add', 'remove', 'list', or 'update'.")
+        json.dump(t, f, indent=4)
+        print(f"Task deleted successfully (ID: {task_id})")
 
+def update_task(task_id, new_title):
+    for task in tasks:
+        if task["id"] == int(task_id):
+            task["title"] = new_title
+            break
+    with open("backlog.json", "w") as f:
+        json.dump(tasks, f, indent=4)
+        print(f"Task updated successfully (ID: {task_id})")
+        
+def update_task_status(task_id, new_status):
+    for task in tasks:
+        if task["id"] == int(task_id):
+            task["status"] = new_status
+            break
+    with open("backlog.json", "w") as f:
+        json.dump(tasks, f, indent=4)
+        print(f"Task status updated successfully (ID: {task_id})")
+        
+def list_tasks():
+    filtered_tasks = []
+    if second_argv == "done":
+        filtered_tasks = [task for task in tasks if task["status"] == "done"]
+    elif second_argv == "in-progress":
+        filtered_tasks = [task for task in tasks if task["status"] == "in-progress"]
+    elif second_argv == "todo":
+        filtered_tasks = [task for task in tasks if task["status"] == "not-started"]
+    else:
+        filtered_tasks = tasks
+    print(filtered_tasks)
+    
+if first_argv == "add":
+    print(type())
+    print("Adding item...")
+    add_task(second_argv)
+elif first_argv == "delete":
+    print("Deleting item...")
+    remove_task(second_argv)
+elif first_argv == "list":
+    print("Listing items...")
+    list_tasks()
+elif first_argv == "update":
+    print("Updating item...")
+    update_task(second_argv, third_argv)
+elif first_argv == "mark-in-progress":
+    update_task_status(second_argv, "in-progress")
+elif first_argv == "mark-done":
+    update_task_status(second_argv, "done")
+else:
+    print("Unknown command. Please use 'add', 'delete', 'list', or 'update'.")
+
+
+
+# how to check the command that is coming in from the command line and then call the appropriate function based on that command. The script uses sys.argv to read command line arguments, where the first argument is the command (like 'add', 'delete', etc.), and subsequent arguments are parameters for that command.
+# Should i use a class instead of functions?

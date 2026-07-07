@@ -19,20 +19,17 @@ else:
 
 tasks_len = len(tasks) or 0 
 
-def add_task(task):
+def add_task(task, _):
     newTask = [{
         "id": tasks_len + 1,
         "title": task,
         "status": "not-started"
     }]
     all_tasks = [*tasks, *newTask]
-    if Path("backlog.json").is_file():
-        with open("backlog.json", "w") as f:
-            json.dump(all_tasks, f)
-        print(f"Task added successfully (ID: {newTask[0]['id']})")
-    else:
-        with open("backlog.json", "a") as f:
-            json.dump(newTask, f, indent=4)
+  
+    with open("backlog.json", "w") as f:
+        json.dump(all_tasks, f)
+    print(f"Task added successfully (ID: {newTask[0]['id']})")
 
 def remove_task(task_id):
     print("task_id", task_id)
@@ -74,27 +71,33 @@ def list_tasks():
         filtered_tasks = tasks
     print(filtered_tasks)
     
-if first_argv == "add":
-    print(type())
-    print("Adding item...")
-    add_task(second_argv)
-elif first_argv == "delete":
-    print("Deleting item...")
-    remove_task(second_argv)
-elif first_argv == "list":
-    print("Listing items...")
-    list_tasks()
-elif first_argv == "update":
-    print("Updating item...")
-    update_task(second_argv, third_argv)
-elif first_argv == "mark-in-progress":
-    update_task_status(second_argv, "in-progress")
-elif first_argv == "mark-done":
-    update_task_status(second_argv, "done")
+def call_command(command, *args):
+    if command == "add":
+        print("Adding item...")
+        add_task(*args)
+    elif command == "delete":
+        print("Deleting item...")  
+        remove_task(*args)
+    elif command == "list":
+        print("Listing items...")
+        list_tasks()
+    elif command == "update":
+        print("Updating item...")
+        update_task(*args)
+    elif command == "mark-in-progress":
+        update_task_status(args[0], "in-progress")
+    elif command == "mark-done":
+        update_task_status(args[0], "done")
+    else:
+        print("Unknown command. Please use 'add', 'delete', 'list', or 'update'.")
+
+if type(first_argv) == str:
+    call_command(first_argv, second_argv, third_argv)
 else:
-    print("Unknown command. Please use 'add', 'delete', 'list', or 'update'.")
+    print("No command provided. Please use 'add', 'delete', 'list', or 'update'.")
 
 
-
-# how to check the command that is coming in from the command line and then call the appropriate function based on that command. The script uses sys.argv to read command line arguments, where the first argument is the command (like 'add', 'delete', etc.), and subsequent arguments are parameters for that command.
+# check the command that is coming in from the command line and then call the appropriate function based on that command.
 # Should i use a class instead of functions?
+# add description, createdAt, updatedAt, and priority to the task object.
+# listing should list the tasks in a table format with the id, title, status, description, createdAt, updatedAt, and priority columns.

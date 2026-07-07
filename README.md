@@ -1,4 +1,4 @@
-# Backlog Tracker
+# Docket
 
 A simple command-line interface (CLI) for tracking tasks — what you need to do, what you're working on, and what you've finished. Built as a solution to the [roadmap.sh Task Tracker project](https://roadmap.sh/projects/task-tracker).
 
